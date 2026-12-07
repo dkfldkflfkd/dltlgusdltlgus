@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURA POD | 차세대 스마트 수면 캡슐</title>
+  <style>
+    :root {
+      --bg-dark: #0e1211; --bg-surface: #161d1b; --bg-card: #1d2623;
+      --sage: #8fb8a2; --sage-light: #b6d6c5; --sage-glow: rgba(143,184,162,.25);
+      --sunset: #e89b65; --sunset-glow: rgba(232,155,101,.22);
+      --text-main: #f3f6f4; --text-muted: #9eb0a7; --border: rgba(143,184,162,.16);
+      --radius-lg: 24px; --radius-md: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      background: var(--bg-dark); color: var(--text-main); line-height: 1.65; overflow-x: hidden;
+    }
+    a { text-decoration: none; }
+
+    /* Header */
+    header {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(14,18,17,.78); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border);
+    }
+    .nav-container {
+      max-width: 1200px; margin: 0 auto; padding: 18px 24px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; font-size: 1.35rem; font-weight: 700; letter-spacing: .18em; color: var(--text-main); }
+    .logo-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--sage); box-shadow: 0 0 12px var(--sage); }
+    nav ul { list-style: none; display: flex; gap: 32px; }
+    nav a { color: var(--text-muted); font-size: .95rem; font-weight: 500; transition: color .25s; }
+    nav a:hover { color: var(--sage-light); }
+    .nav-cta, .badge { border-radius: 999px; color: var(--sage-light); }
+    .nav-cta {
+      padding: 10px 20px; background: rgba(143,184,162,.14); border: 1px solid var(--sage);
+      font-size: .9rem; font-weight: 600; transition: all .25s;
+    }
+    .nav-cta:hover { background: var(--sage); color: var(--bg-dark); }
+
+    /* Hero */
+    .hero {
+      position: relative; max-width: 1200px; margin: 0 auto; padding: 150px 24px 100px;
+      display: grid; grid-template-columns: 1.05fr 1.15fr; gap: 48px; align-items: center;
+    }
+    .hero::before {
+      content: ''; position: absolute; top: 10%; left: -10%; width: 460px; height: 460px; z-index: -1;
+      background: radial-gradient(circle, var(--sage-glow) 0%, transparent 70%); pointer-events: none;
+    }
+    .badge {
+      display: inline-block; padding: 6px 14px; margin-bottom: 20px;
+      background: rgba(143,184,162,.12); border: 1px solid var(--border);
+      font-size: .82rem; letter-spacing: .08em; text-transform: uppercase;
+    }
+    .hero h1 { font-size: clamp(2.3rem, 4vw, 3.5rem); font-weight: 800; line-height: 1.2; letter-spacing: -.02em; margin-bottom: 20px; }
+    .hero h1 span { background: linear-gradient(120deg, var(--sage-light), var(--sunset)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 34px; max-width: 500px; }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary, .btn-secondary { border-radius: 999px; font-size: 1rem; transition: .25s ease; }
+    .btn-primary {
+      padding: 14px 30px; background: linear-gradient(135deg, var(--sage), #6e9c84); color: #0b100e;
+      font-weight: 700; box-shadow: 0 10px 28px rgba(143,184,162,.28);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(143,184,162,.4); }
+    .btn-secondary { padding: 14px 28px; background: var(--bg-card); border: 1px solid var(--border); color: var(--text-main); font-weight: 600; }
+    .btn-secondary:hover { border-color: var(--sage); background: #232f2b; }
+    .hero-visual {
+      position: relative; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border);
+      box-shadow: 0 28px 70px rgba(0,0,0,.65), 0 0 40px var(--sunset-glow);
+    }
+    .hero-visual img { width: 100%; display: block; object-fit: cover; }
+    .visual-caption {
+      position: absolute; bottom: 16px; right: 16px; padding: 8px 14px; border-radius: 999px;
+      background: rgba(14,18,17,.78); backdrop-filter: blur(8px); border: 1px solid var(--border);
+      font-size: .8rem; color: var(--sage-light);
+    }
+
+    /* Sections */
+    section { max-width: 1200px; margin: 0 auto; padding: 96px 24px; }
+    .section-header { max-width: 680px; margin: 0 auto 60px; text-align: center; }
+    .section-header h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 700; letter-spacing: -.015em; margin-bottom: 14px; }
+    .section-header p { color: var(--text-muted); font-size: 1.05rem; }
+
+    /* Cards */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .card {
+      padding: 32px 28px; background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius-md); transition: transform .3s, border-color .3s;
+    }
+    .card:hover { transform: translateY(-6px); border-color: var(--sage); }
+    .card-icon {
+      width: 48px; height: 48px; margin-bottom: 20px; display: flex; align-items: center; justify-content: center;
+      border-radius: 14px; background: rgba(143,184,162,.12); border: 1px solid var(--border); font-size: 1.4rem;
+    }
+    .card h3 { font-size: 1.25rem; margin-bottom: 12px; }
+    .card p { color: var(--text-muted); font-size: .96rem; }
+
+    /* Circadian modes */
+    .modes-wrapper {
+      padding: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center;
+      background: linear-gradient(145deg, var(--bg-surface), #1b2421); border: 1px solid var(--border); border-radius: var(--radius-lg);
+    }
+    .modes-wrapper h2 { font-size: 2rem; margin-bottom: 16px; }
+    .modes-wrapper p { color: var(--text-muted); }
+    .modes-wrapper h2 + p { margin-bottom: 24px; }
+    .mode-item { padding: 24px; background: rgba(14,18,17,.55); border: 1px solid var(--border); border-radius: var(--radius-md); }
+    .mode-item + .mode-item { margin-top: 16px; }
+    .mode-item h3 { margin-bottom: 6px; }
+    .mode-item p { font-size: .94rem; }
+    .mode-tag { display: inline-block; margin-bottom: 10px; padding: 4px 10px; border-radius: 6px; font-size: .8rem; font-weight: 700; letter-spacing: .06em; }
+    .tag-sleep { background: rgba(232,155,101,.16); color: var(--sunset); }
+    .tag-wake { background: rgba(143,184,162,.16); color: var(--sage-light); }
+
+    /* Specs */
+    .specs-box { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 20px 28px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { width: 30%; color: var(--sage-light); font-weight: 600; background: rgba(143,184,162,.04); }
+    tr:last-child :is(th, td) { border-bottom: none; }
+
+    /* Footer */
+    footer { padding: 48px 24px; text-align: center; border-top: 1px solid var(--border); color: var(--text-muted); font-size: .9rem; }
+    footer strong { color: var(--text-main); letter-spacing: .12em; }
+    footer p + p { margin-top: 8px; }
+
+    @media (max-width: 920px) {
+      .hero, .modes-wrapper, .grid-3 { grid-template-columns: 1fr; }
+      nav ul { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo"><span class="logo-dot"></span>AURA POD</a>
+      <nav>
+        <ul>
+          <li><a href="#design">외형 및 설계</a></li>
+          <li><a href="#tech">수면 테크놀로지</a></li>
+          <li><a href="#circadian">생체리듬 케어</a></li>
+          <li><a href="#specs">제품 제원</a></li>
+        </ul>
+      </nav>
+      <a href="#specs" class="nav-cta">사양 자세히 보기</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <span class="badge">Personal Bio-Shield Sleep Capsule</span>
+        <h1>단 30분의 수면으로<br /><span>3시간의 회복</span>을 경험하다</h1>
+        <p>
+          도서관, 오피스, 라운지 어디서나 완벽한 고요와 무중력 안락함을 제공하는
+          차세대 하이브리드 스마트 수면 캡슐, <strong>AURA POD</strong>를 만나보세요.
+        </p>
+        <div class="hero-actions">
+          <a href="#tech" class="btn-primary">핵심 기술 살펴보기</a>
+          <a href="#design" class="btn-secondary">공간 구조 보기</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <img src="aura_pod_hero.png" alt="AURA POD 스마트 수면 캡슐 디자인" />
+        <div class="visual-caption">AURA POD · Sage Green &amp; Sunset Edition</div>
+      </div>
+    </section>
+
+    <!-- Design -->
+    <section id="design">
+      <div class="section-header">
+        <h2>완벽한 몰입을 위한 인체공학 설계</h2>
+        <p>소음과 시선을 부드럽게 차단하는 유선형 에그 쉘 구조와 무중력 리클라이닝 베드가 결합되었습니다.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">🥚</div>
+          <h3>유선형 에그 쉘 외관</h3>
+          <p>외부 충격을 분산하고 내부 음향 공명을 최소화하는 곡선형 설계에 세이지 그린 간접 조명을 더해 심리적 안정감을 선사합니다.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🛋️</div>
+          <h3>무중력 가변 베드</h3>
+          <p>심장보다 다리를 살짝 높이는 Zero-Gravity 리클라이닝 각도로 척추 압력을 줄이고 전신 혈액순환을 촉진합니다.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🚪</div>
+          <h3>전동 스마트 글라스 도어</h3>
+          <p>취침 시 불투명 프라이버시 모드로 전환되며, 기상 시간에 맞춰 서서히 투명해져 자연광이 스며듭니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sleep Tech -->
+    <section id="tech">
+      <div class="section-header">
+        <h2>빈틈없는 수면 테크놀로지</h2>
+        <p>별도의 웨어러블 기기 없이도 캡슐 전체가 당신의 생체 신호에 반응합니다.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">🔇</div>
+          <h3>공간 음향 노이즈 캔슬링</h3>
+          <p>내벽에 내장된 마이크와 스피커가 외부 소음을 최대 -45dB까지 실시간 상쇄하고, 은은한 핑크 노이즈와 빗소리를 채웁니다.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🌡️</div>
+          <h3>생체 신호 연동 공조</h3>
+          <p>비접촉 센서가 심박과 호흡을 감지해 입면 시에는 체온을 낮추는 쾌적한 냉기를, 숙면 시에는 포근한 온도를 유지합니다.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">✨</div>
+          <h3>UV-C 자동 살균 및 안전 설계</h3>
+          <p>퇴실 후 3분간 자동 환기 및 UV-C 살균이 작동하며, 비상 시 정전에도 즉시 열 수 있는 물리 개폐 레버를 갖추었습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Circadian Rhythm -->
+    <section id="circadian">
+      <div class="modes-wrapper">
+        <div>
+          <span class="badge">Circadian Light &amp; Aroma Therapy</span>
+          <h2>빛과 향기로 설계하는<br />자연스러운 입면과 기상</h2>
+          <p>강제적인 알람 소리 대신 빛의 파장과 아로마 마이크로 디퓨저가 생체 시계를 부드럽게 조율해 기상 직후의 피로감을 없앱니다.</p>
+        </div>
+        <div>
+          <div class="mode-item">
+            <span class="mode-tag tag-sleep">SLEEP MODE · 취침 모드</span>
+            <h3>2000K 노을빛 &amp; 라벤더·편백 아로마</h3>
+            <p>멜라토닌 분비를 돕는 따뜻한 붉은빛 조명이 서서히 어두워지며, 숲속에 있는 듯한 편백나무 향이 긴장을 풀어줍니다.</p>
+          </div>
+          <div class="mode-item">
+            <span class="mode-tag tag-wake">WAKE MODE · 기상 모드</span>
+            <h3>일출 시뮬레이션 &amp; 시트러스 브리즈</h3>
+            <p>기상 10분 전부터 일출을 닮은 청명한 백색광이 점진적으로 밝아지고 페퍼민트·시트러스 향이 상쾌한 깨어남을 돕습니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Specs -->
+    <section id="specs">
+      <div class="section-header">
+        <h2>제품 주요 제원</h2>
+        <p>1인 표준 휴식 공간에 최적화된 컴팩트 설계와 스마트 편의 사양입니다.</p>
+      </div>
+      <div class="specs-box">
+        <table>
+          <tbody>
+            <tr><th>외경 크기</th><td>길이 230cm × 너비 125cm × 높이 140cm (1인 표준)</td></tr>
+            <tr><th>소음 차단 성능</th><td>최대 -45dB (Spatial ANC + 이중 흡음 쉘 구조)</td></tr>
+            <tr><th>권장 수면 프로그램</th><td>25분 파워냅 / 90분 1수면 사이클 / 사용자 맞춤 자유 모드</td></tr>
+            <tr><th>위생 및 안전 장치</th><td>퇴실 후 3분 자동 UV-C 살균·공기 정화, 비상 물리 개폐 레버</td></tr>
+            <tr><th>전력 및 충전 편의</th><td>저전력 AI 생체 제어 시스템, 내장 무선 충전 패드, USB-C 포트 2구</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>AURA POD</strong> — Personal Bio-Shield Sleep Capsule Concept</p>
+    <p>Designed for Deep Rest &amp; Effortless Recovery.</p>
+  </footer>
+
+</body>
+</html>
